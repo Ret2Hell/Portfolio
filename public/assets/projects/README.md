@@ -4,6 +4,7 @@ Each project has its own folder:
 
 ```text
 projects/
+├── geotagged-photos/
 ├── teachinghero/
 ├── i18n-mcp/
 ├── jiratui/

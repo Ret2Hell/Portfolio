@@ -143,6 +143,47 @@ export const myCertificates: CertificateData[] = [
 // Replace cover.jpg for the card image. Add gallery images to the `images` array.
 export const myProjects: ProjectData[] = [
   {
+    id: 6,
+    slug: "geotagged-photos",
+    title: "GeoTagged Photos",
+    description:
+      "A full-stack, map-based photo sharing app: upload GPS-tagged photographs, explore them on an interactive globe, read AI-generated descriptions, and discuss each place in the comments. Built for and benchmarked at 50,000 photos while keeping the map smooth.",
+    subDescription: [
+      "Built a Next.js 16 and React 19 frontend with a Go backend running through Next.js Go routes, Neon PostgreSQL with PostGIS, Drizzle schema and migrations, Neon Auth, and Mapbox GL JS.",
+      "Implemented direct uploads to private object storage through presigned URLs, reading GPS coordinates from EXIF in the browser, validating them on the server, storing metadata-free display copies, and cleaning up abandoned uploads with a daily cron job.",
+      "Replaced loading every photo location up front with Mapbox Vector Tiles generated in PostGIS (ST_AsMVT over a GiST-indexed Web Mercator column), so the map only fetches the tiles in view and the page loads a single summary query.",
+      "Designed server-side clustering that groups photos per grid cell and merges neighbouring clusters with ST_ClusterDBSCAN, including across tile edges and with latitude correction on the zoomed-out globe, so cluster badges don't overlap.",
+      "Drew photos and clusters with Mapbox's native WebGL layers instead of DOM markers, holding 120 fps with no long tasks while flying, panning, and zooming across 50,000 photos.",
+      "Moved hot API paths to Go with a versioned 64 MiB in-memory LRU tile cache and singleflight, serving repeated tiles in about 1 ms (roughly 16k req/s, up from 67–430) with most tile queries taking 1–4 ms in the database.",
+      "Used TanStack Query to cache photo details, prefetch details and images on marker hover, and paginate comments with a cursor; verified signed session cookies locally, cutting photo opening from 406 ms to 230 ms.",
+      "Generated AI descriptions with Cerebras and a Gemini fallback, and validated every performance change with a 50,000-photo seed script, EXPLAIN ANALYZE tile benchmarks, oha load tests, and Playwright-driven rendering benchmarks.",
+    ],
+    repository: "https://github.com/Ret2Hell/geotagged-photos",
+    liveDemo: "https://geotagged-photos.vercel.app/",
+    image: "/assets/projects/geotagged-photos/globe-overview.webp",
+    images: [
+      "/assets/projects/geotagged-photos/globe-overview.webp",
+      "/assets/projects/geotagged-photos/europe-clusters.webp",
+      "/assets/projects/geotagged-photos/grid-clusters.webp",
+      "/assets/projects/geotagged-photos/street-level-photos.webp",
+      "/assets/projects/geotagged-photos/photo-details.webp",
+      "/assets/projects/geotagged-photos/upload-dialog.webp",
+      "/assets/projects/geotagged-photos/sign-in.webp",
+    ],
+    tags: [
+      { id: 1, name: "Next.js", path: "/assets/logos/nextjs.svg" },
+      { id: 2, name: "React", path: "/assets/logos/react.svg" },
+      { id: 3, name: "TypeScript", path: "/assets/logos/typescript.svg" },
+      { id: 4, name: "Go", path: "/assets/logos/go.svg" },
+      { id: 5, name: "PostgreSQL / PostGIS", path: "/assets/logos/postgresql.svg" },
+      { id: 6, name: "Drizzle", path: "/assets/logos/drizzle.svg" },
+      { id: 7, name: "Mapbox GL JS", path: "/assets/logos/mapbox.svg" },
+      { id: 8, name: "TanStack Query", path: "/assets/logos/tanstackquery.svg" },
+      { id: 9, name: "Neon", path: "/assets/logos/neon.svg" },
+      { id: 10, name: "Vercel", path: "/assets/logos/vercel.svg" },
+    ],
+  },
+  {
     id: 1,
     slug: "teachinghero",
     title: "TeachingHero",
